@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube Summary Helper</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="src/popup.mjs"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <img src="icons/helper-128.png" width="46" height="46" alt="">
+      <h1><span>YouTube</span>Summary Helper</h1>
+    </header>
+    <main>
+      <section aria-label="Read from YouTube" class="reader">
+        <button type="button" id="read" class="read-button">
+          <span class="icon import-icon" aria-hidden="true"></span>
+          <span id="read-label">Read visible transcript</span>
+        </button>
+        <details id="instructions">
+          <summary>How to open the transcript</summary>
+          <ol>
+            <li>On the YouTube watch page, expand the video description with <strong>…more</strong>.</li>
+            <li>Choose <strong>Show transcript</strong> and leave the panel open.</li>
+            <li>Reopen this extension and choose the read button above.</li>
+          </ol>
+          <p>If that option is missing, you can paste transcript text below.</p>
+        </details>
+        <p id="read-status" class="status" role="status" aria-atomic="true"></p>
+      </section>
+      <section class="editor" aria-labelledby="transcript-label">
+        <div class="label-row">
+          <h2><label id="transcript-label" for="transcript">Transcript</label></h2>
+          <span id="count">0 characters</span>
+        </div>
+        <div id="source" class="source" hidden>
+          <span id="source-title" dir="auto"></span>
+          <span id="source-url"></span>
+        </div>
+        <textarea id="transcript" rows="6" dir="auto" spellcheck="false"
+          autocomplete="off" aria-describedby="count coverage"
+          placeholder="Paste a transcript here, or use the read button above."></textarea>
+        <p id="coverage" class="note"><span class="info-icon" aria-hidden="true">i</span>The visible panel may contain only part of the video.</p>
+      </section>
+      <section class="handoff" aria-label="Use the prompt in ChatGPT">
+        <div class="actions">
+          <button type="button" id="copy" class="primary" disabled>
+            <span class="icon copy-icon" aria-hidden="true"></span>Copy prompt
+          </button>
+          <button type="button" id="open" class="secondary">
+            Open ChatGPT<span class="external-icon" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p class="handoff-note">Copy first, then paste and send in ChatGPT.</p>
+        <p id="action-status" class="status" role="status" aria-atomic="true"></p>
+        <div id="manual-copy" hidden>
+          <label for="prompt">Select and copy this prompt</label>
+          <textarea id="prompt" rows="4" readonly spellcheck="false"></textarea>
+        </div>
+      </section>
+    </main>
+    <footer><span class="session-dot" aria-hidden="true"></span>Your draft clears when this popup closes.</footer>
+  </body>
+</html>

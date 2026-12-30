@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Modern transcript panel fixture</title>
+  <style>
+    ytd-watch-flexy, ytd-engagement-panel-section-list-renderer, yt-section-list-renderer,
+    macro-markers-panel-item-view-model, timeline-item-view-model, transcript-segment-view-model { display: block; }
+    [target-id="PAmodern_transcript_view"] { width: min(431px, 100%); height: 460px; }
+    #content > [data-target-id="PAtimeline_view"] { width: min(429px, 100%); height: 390px; overflow: auto; }
+    .ytwTranscriptSegmentViewModelTimestamp { width: 35.63px; line-height: 22px; }
+  </style>
+  <ytd-engagement-panel-section-list-renderer target-id="other-panel" visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED">
+    <ytd-transcript-renderer>
+      <ytd-transcript-segment-renderer><span class="segment-text">Legacy lookalike in an unrelated panel</span></ytd-transcript-segment-renderer>
+    </ytd-transcript-renderer>
+    <yt-section-list-renderer data-target-id="PAtimeline_view">
+      <transcript-segment-view-model><span class="ytAttributedStringHost">Unrelated panel</span></transcript-segment-view-model>
+    </yt-section-list-renderer>
+  </ytd-engagement-panel-section-list-renderer>
+  <ytd-watch-flexy video-id="FixtureB_02">
+    <ytd-watch-metadata><h1>Locally authored test video</h1></ytd-watch-metadata>
+    <ytd-engagement-panel-section-list-renderer target-id="PAmodern_transcript_view" visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED" style="order: 0;" is-sync-scroll-panel>
+      <h2>Transcript</h2>
+      <transcript-segment-view-model><span class="ytAttributedStringHost">Outside the timeline</span></transcript-segment-view-model>
+      <div id="content">
+        <yt-section-list-renderer data-target-id="PAtimeline_view">
+          <macro-markers-panel-item-view-model>
+            <span class="ytAttributedStringHost">Chapter heading</span>
+            <timeline-item-view-model>
+              <transcript-segment-view-model>
+                <div class="ytwTranscriptSegmentViewModelTimestamp"><span class="ytAttributedStringHost">0:02</span></div>
+                <span class="ytAttributedStringHost">First <b>caption</b>.</span>
+              </transcript-segment-view-model>
+            </timeline-item-view-model>
+            <timeline-item-view-model>
+              <transcript-segment-view-model>
+                <div class="ytwTranscriptSegmentViewModelTimestamp" hidden>0:08</div>
+                <span class="ytAttributedStringHost">Another caption.</span>
+              </transcript-segment-view-model>
+            </timeline-item-view-model>
+          </macro-markers-panel-item-view-model>
+          <ytd-engagement-panel-section-list-renderer target-id="unrelated-nested-panel">
+            <transcript-segment-view-model><span class="ytAttributedStringHost">Nested panel</span></transcript-segment-view-model>
+          </ytd-engagement-panel-section-list-renderer>
+          <yt-section-list-renderer data-target-id="other-list">
+            <transcript-segment-view-model><span class="ytAttributedStringHost">Unrelated nested list</span></transcript-segment-view-model>
+          </yt-section-list-renderer>
+        </yt-section-list-renderer>
+      </div>
+    </ytd-engagement-panel-section-list-renderer>
+  </ytd-watch-flexy>
+</html>

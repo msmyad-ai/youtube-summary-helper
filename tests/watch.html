@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Offline transcript fixture</title>
+  <style>
+    :is(ytd-watch-flexy, ytd-engagement-panel-section-list-renderer, ytd-transcript-segment-renderer) { display: block; }
+    #captions { max-height: 65px; overflow-y: auto; }
+  </style>
+  <ytd-watch-flexy video-id="FixtureA_01">
+    <ytd-watch-metadata><h1>Testing &lt;em&gt;captions&lt;/em&gt;</h1></ytd-watch-metadata>
+    <p>Text outside the panel</p>
+    <ytd-engagement-panel-section-list-renderer target-id="engagement-panel-searchable-transcript"
+      visibility="ENGAGEMENT_PANEL_VISIBILITY_HIDDEN">
+      <ytd-transcript-segment-renderer><span class="segment-text">Closed panel text</span></ytd-transcript-segment-renderer>
+    </ytd-engagement-panel-section-list-renderer>
+    <ytd-engagement-panel-section-list-renderer id="captions" target-id="engagement-panel-searchable-transcript">
+      <p>Search transcript</p>
+      <ytd-transcript-segment-renderer>
+        <span class="segment-timestamp">0:03</span>
+        <span class="segment-text">First <b>line</b>.<span aria-hidden="true">Hidden detail</span></span>
+      </ytd-transcript-segment-renderer>
+      <ytd-transcript-segment-renderer hidden><span class="segment-text">Hidden row</span></ytd-transcript-segment-renderer>
+      <ytd-transcript-segment-renderer>
+        <span style="opacity:0" class="segment-timestamp">0:07</span>
+        <span class="segment-text">Without a time.</span>
+      </ytd-transcript-segment-renderer>
+      <ytd-transcript-segment-renderer>
+        <span class="segment-timestamp">More options</span>
+        <span class="segment-text">&lt;img onerror=alert(1)&gt;</span>
+      </ytd-transcript-segment-renderer>
+      <transcript-segment-view-model>
+        <span class="ytwTranscriptSegmentViewModelTimestamp">1:02:09</span>
+        <span class="ytwTranscriptSegmentViewModelText">Another layout.</span>
+      </transcript-segment-view-model>
+    </ytd-engagement-panel-section-list-renderer>
+  </ytd-watch-flexy>
+</html>
